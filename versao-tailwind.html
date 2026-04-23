@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-br" class=""> <!-- Classe 'dark' será adicionada via JS -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mateus Mendes | Dev Fullstack (Tailwind)</title>
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        principal: '#3b82f6', // blue-500
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons (via CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Estilos Customizados -->
+    <link rel="stylesheet" href="css/estilos-gerais.css">
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-50 transition-colors duration-300 font-inter">
+
+    <!-- Cabeçalho de Navegação -->
+    <nav class="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/80 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/80">
+        <div class="container mx-auto flex h-16 items-center justify-between px-6">
+            <div class="flex items-center gap-2 text-xl font-bold tracking-tight">
+                <span class="text-principal">MM</span>
+                <span class="hidden sm:inline">Mateus Mendes</span>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <div class="hidden gap-6 md:flex font-medium items-center">
+                    <a href="#inicio" class="hover:text-principal transition-colors">Início</a>
+                    <a href="#projetos" class="hover:text-principal transition-colors">Projetos</a>
+                    <a href="#contato" class="hover:text-principal transition-colors">Contato</a>
+                    <a href="versao-bootstrap.html" class="flex items-center gap-2 rounded-md bg-slate-100 px-3 py-1.5 text-xs font-semibold hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 transition-colors">
+                        <i data-lucide="refresh-cw" class="h-3 w-3"></i> Versão Bootstrap
+                    </a>
+                </div>
+                
+                <!-- Botão Alternador de Tema -->
+                <button id="alternar-tema" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 hover:bg-slate-100 dark:border-slate-800 dark:hover:bg-slate-900 transition-all shadow-sm" title="Alternar Tema">
+                    <i id="icone-tema" data-lucide="moon" class="h-5 w-5"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <main id="inicio" class="relative overflow-hidden pt-24 pb-16 md:pt-32 md:pb-24">
+        <!-- Background Blur Decorativo -->
+        <div class="absolute -top-24 -left-24 h-96 w-96 rounded-full bg-principal/10 blur-3xl opacity-50"></div>
+        <div class="absolute top-1/2 right-0 h-64 w-64 rounded-full bg-blue-400/5 blur-3xl opacity-50"></div>
+
+        <div class="container mx-auto px-6 relative z-10 animar-entrada">
+            <div class="max-w-3xl">
+                <span class="inline-block rounded-full bg-principal/10 px-4 py-1 text-sm font-semibold text-principal mb-6">
+                    Bem-vindo ao meu portfólio
+                </span>
+                <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-8">
+                    Construindo o futuro com <span class="text-principal">Código</span> e Inovação.
+                </h1>
+                <p class="text-xl text-slate-600 dark:text-slate-400 mb-10 leading-relaxed max-w-2xl">
+                    Sou Mateus Mendes, graduando em Ciência da Computação pela UFLA. 
+                    Foco em criar soluções robustas de Back-end com Java e Spring, unindo performance e elegância.
+                </p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <a href="#projetos" class="inline-flex items-center justify-center rounded-lg bg-principal px-8 py-3 text-sm font-semibold text-white hover:bg-blue-600 transition-all shadow-lg hover:shadow-principal/20">
+                        Meus Trabalhos
+                    </a>
+                    <a href="mailto:mateuusmendes@gmail.com" class="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white px-8 py-3 text-sm font-semibold hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800 transition-all shadow-sm">
+                        Vamos Conversar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Grade de Interesses -->
+    <section class="border-y border-slate-200 dark:border-slate-900 bg-slate-50/50 dark:bg-slate-950/50">
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x border-x-0 border-slate-200 dark:border-slate-900">
+            <div class="p-10 flex flex-col items-center text-center">
+                <i data-lucide="server" class="h-10 w-10 text-principal mb-4"></i>
+                <h3 class="text-lg font-bold">Back-end Java</h3>
+                <p class="text-slate-500 text-sm mt-2">Domínio de Spring Boot, APIs REST e Arquitetura Limpa.</p>
+            </div>
+            <div class="p-10 flex flex-col items-center text-center">
+                <i data-lucide="layout" class="h-10 w-10 text-principal mb-4"></i>
+                <h3 class="text-lg font-bold">Fullstack Dev</h3>
+                <p class="text-slate-500 text-sm mt-2">Interfaces modernas integradas a sistemas de alta escalabilidade.</p>
+            </div>
+            <div class="p-10 flex flex-col items-center text-center">
+                <i data-lucide="graduation-cap" class="h-10 w-10 text-principal mb-4"></i>
+                <h3 class="text-lg font-bold">UFLA</h3>
+                <p class="text-slate-500 text-sm mt-2">Base teórica sólida em Ciência da Computação.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projetos (Estilo Moderno) -->
+    <section id="projetos" class="py-24">
+        <div class="container mx-auto px-6">
+            <div class="mb-16">
+                <h2 class="text-3xl font-bold">Seleção de Projetos</h2>
+                <p class="text-slate-500 mt-2">Destaques da minha trajetória técnica.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Projeto 1 -->
+                <article class="group relative rounded-2xl border border-slate-200 dark:border-slate-800 p-8 hover:border-principal/50 transition-all bg-white dark:bg-slate-900 overflow-hidden">
+                    <div class="relative z-10">
+                        <header class="flex items-center justify-between mb-4">
+                            <h3 class="text-2xl font-bold group-hover:text-principal transition-colors">Petlink</h3>
+                            <i data-lucide="external-link" class="h-5 w-5 text-slate-400"></i>
+                        </header>
+                        <p class="text-slate-500 dark:text-slate-400 mb-6 font-medium">
+                            Solução completa para controle e gestão de petshops, permitindo o acompanhamento de serviços, clientes e animais.
+                        </p>
+                        <footer class="flex gap-3">
+                            <span class="rounded-md bg-slate-100 dark:bg-slate-800 px-3 py-1 text-xs font-semibold">Java</span>
+                            <span class="rounded-md bg-slate-100 dark:bg-slate-800 px-3 py-1 text-xs font-semibold">Spring</span>
+                        </footer>
+                    </div>
+                    <div class="absolute -right-8 -bottom-8 h-32 w-32 bg-principal/5 rounded-full blur-2xl group-hover:bg-principal/10 transition-all"></div>
+                </article>
+
+                <!-- Projeto 2 -->
+                <article class="group relative rounded-2xl border border-slate-200 dark:border-slate-800 p-8 hover:border-principal/50 transition-all bg-white dark:bg-slate-900 overflow-hidden">
+                    <div class="relative z-10">
+                        <header class="flex items-center justify-between mb-4">
+                            <h3 class="text-2xl font-bold group-hover:text-principal transition-colors">Redação Inteligente</h3>
+                            <i data-lucide="external-link" class="h-5 w-5 text-slate-400"></i>
+                        </header>
+                        <p class="text-slate-500 dark:text-slate-400 mb-6 font-medium">
+                            Plataforma de auxílio à escrita e correção de redações, utilizando lógica avançada para melhoria do desempenho acadêmico.
+                        </p>
+                        <footer class="flex gap-3">
+                            <span class="rounded-md bg-slate-100 dark:bg-slate-800 px-3 py-1 text-xs font-semibold">Node.js</span>
+                            <span class="rounded-md bg-slate-100 dark:bg-slate-800 px-3 py-1 text-xs font-semibold">IA</span>
+                        </footer>
+                    </div>
+                    <div class="absolute -right-8 -bottom-8 h-32 w-32 bg-principal/5 rounded-full blur-2xl group-hover:bg-principal/10 transition-all"></div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer id="contato" class="py-16 bg-slate-100 dark:bg-slate-900/50">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-10">Vamos construir algo juntos?</h2>
+            
+            <div class="flex justify-center gap-8 mb-12">
+                <a href="https://github.com/mateusmendes0" class="flex items-center gap-2 hover:text-principal transition-colors">
+                    <i data-lucide="github" class="h-6 w-6"></i>
+                    <span>Github</span>
+                </a>
+                <a href="mailto:mateuusmendes@gmail.com" class="flex items-center gap-2 hover:text-principal transition-colors">
+                    <i data-lucide="mail" class="h-6 w-6"></i>
+                    <span>Email</span>
+                </a>
+            </div>
+            
+            <p class="text-slate-500 text-sm">
+                &copy; 2026 Mateus Mendes. Criado com <span class="text-red-500">♥</span> e Tailwind CSS.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Inicialização dos Ícones Lucide -->
+    <script>
+        lucide.createIcons();
+    </script>
+    
+    <!-- Lógica de Tema -->
+    <script src="js/motor-tema.js"></script>
+    <!-- Sobrescrita para trocar ícones Lucide no tema -->
+    <script>
+        const observer = new MutationObserver(() => {
+            const icone = document.getElementById('icone-tema');
+            if (document.documentElement.classList.contains('dark')) {
+                icone.setAttribute('data-lucide', 'sun');
+            } else {
+                icone.setAttribute('data-lucide', 'moon');
+            }
+            lucide.createIcons();
+        });
+        observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-bs-theme'] });
+    </script>
+</body>
+</html>
